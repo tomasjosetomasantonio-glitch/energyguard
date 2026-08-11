@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnergyGuard — Configurações</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/themes.css" rel="stylesheet">
+</head>
+<body>
+  <div class="eg-app">
+    <aside id="eg-sidebar" class="eg-sidebar"></aside>
+    <div class="eg-main">
+      <header id="eg-topbar" class="eg-topbar"></header>
+
+      <main class="eg-content">
+        <div class="mb-3">
+          <span class="eg-eyebrow" style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;">Sistema</span>
+          <h4 class="mb-0">Configurações</h4>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="eg-panel mb-3">
+              <div class="eg-panel-title"><div><span class="eg-eyebrow">Identidade</span>Dados do sistema</div></div>
+              <form id="eg-config-form">
+                <div class="mb-3">
+                  <label class="form-label">Nome do sistema</label>
+                  <input type="text" class="form-control" name="nomeSistema">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Empresa</label>
+                  <input type="text" class="form-control" name="empresa">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">URL do logótipo</label>
+                  <input type="text" class="form-control" name="logotipoUrl" placeholder="https://...">
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Idioma</label>
+                    <select class="form-select" name="idioma">
+                      <option value="pt">Português</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Tema por defeito</label>
+                    <select class="form-select" name="tema">
+                      <option value="dark">Escuro</option>
+                      <option value="light">Claro</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="eg-panel-title mt-4"><div><span class="eg-eyebrow">Motor de análise</span>Limites de alerta (% de perda)</div></div>
+                <div class="row">
+                  <div class="col-4 mb-3">
+                    <label class="form-label">Atenção ≥</label>
+                    <input type="number" step="0.5" class="form-control" name="thresholdAtencao">
+                  </div>
+                  <div class="col-4 mb-3">
+                    <label class="form-label">Irregularidade ≥</label>
+                    <input type="number" step="0.5" class="form-control" name="thresholdIrregularidade">
+                  </div>
+                  <div class="col-4 mb-3">
+                    <label class="form-label">Crítica ≥</label>
+                    <input type="number" step="0.5" class="form-control" name="thresholdCritica">
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-eg-primary"><i class="bi bi-check-lg"></i> Guardar configurações</button>
+                <span class="text-success small ms-2" id="eg-config-saved" style="display:none;"><i class="bi bi-check-circle"></i> Guardado</span>
+              </form>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="eg-panel">
+              <div class="eg-panel-title"><div><span class="eg-eyebrow">Utilizadores</span>Criar novo acesso</div></div>
+              <p class="text-secondary small">Disponível apenas para administradores. Define o papel (Administrador, Supervisor ou Técnico) do novo utilizador.</p>
+              <form id="eg-user-form">
+                <div class="mb-3">
+                  <label class="form-label">Nome</label>
+                  <input type="text" class="form-control" name="nome" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Palavra-passe</label>
+                  <input type="password" class="form-control" name="password" required minlength="6">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Papel</label>
+                  <select class="form-select" name="role">
+                    <option value="administrador">Administrador</option>
+                    <option value="supervisor" selected>Supervisor</option>
+                    <option value="tecnico">Técnico</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-outline-light-soft"><i class="bi bi-person-plus"></i> Criar utilizador</button>
+                <div class="mt-2" id="eg-user-msg"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="pages/configuracoes.js"></script>
+</body>
+</html>

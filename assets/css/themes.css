@@ -1,0 +1,31 @@
+/* =============================================================================
+   themes.css
+   Ajustes finos específicos de cada tema que não se resolvem apenas com
+   variáveis CSS (ex.: opacidade de elementos decorativos, sombras).
+   O tema ativo é controlado pelo atributo data-theme no <html>, alternado
+   em components/layout.js e persistido em localStorage ("eg_theme").
+   ============================================================================= */
+
+[data-theme="light"] body {
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 1;
+}
+
+[data-theme="light"] .eg-brand-mark {
+  box-shadow: 0 0 14px rgba(14, 165, 189, 0.25);
+}
+
+[data-theme="light"] table.eg-table tbody tr:hover {
+  background: var(--bg-panel-alt);
+}
+
+[data-theme="light"] .eg-icon-btn {
+  background: var(--bg-panel-alt);
+}
+
+[data-theme="dark"] .eg-login-visual {
+  border-right: 1px solid var(--border-soft);
+}

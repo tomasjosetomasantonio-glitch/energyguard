@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnergyGuard — Iniciar sessão</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/themes.css" rel="stylesheet">
+</head>
+<body data-theme="dark">
+  <div class="eg-login-wrap">
+    <div class="eg-login-card">
+      <div class="eg-login-visual">
+        <div class="eg-scan-line"></div>
+        <div>
+          <span class="eg-brand-mark" style="width:44px;height:44px;"></span>
+          <h2>EnergyGuard</h2>
+          <p>Simulação de monitorização inteligente da distribuição de energia elétrica por Posto de Transformação.</p>
+        </div>
+        <div>
+          <div class="eg-visual-metric" id="eg-visual-loss">—</div>
+          <div class="eg-visual-metric-label">Perda média simulada da rede</div>
+        </div>
+      </div>
+
+      <div class="eg-login-form">
+        <h1>Iniciar sessão</h1>
+        <p class="eg-sub">Aceda ao painel de monitorização do EnergyGuard.</p>
+
+        <form id="eg-login-form" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" placeholder="admin@energyguard.mz" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Palavra-passe</label>
+            <input type="password" class="form-control" name="password" placeholder="••••••••" required>
+          </div>
+          <div class="mb-3" id="eg-login-error" style="display:none;">
+            <div class="alert alert-danger py-2 mb-0" id="eg-login-error-text"></div>
+          </div>
+          <button type="submit" class="btn btn-eg-primary w-100" id="eg-login-btn">
+            <i class="bi bi-box-arrow-in-right"></i> Entrar
+          </button>
+        </form>
+
+        <div class="eg-demo-hint">
+          Modo de demonstração (sem Firebase configurado). Contas de teste:<br>
+          <code>admin@energyguard.mz</code> / <code>admin123</code> — Administrador<br>
+          <code>supervisor@energyguard.mz</code> / <code>supervisor123</code> — Supervisor<br>
+          <code>tecnico@energyguard.mz</code> / <code>tecnico123</code> — Técnico
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="pages/login.js"></script>
+</body>
+</html>

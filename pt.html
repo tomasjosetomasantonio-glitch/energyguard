@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnergyGuard — Gestão de PT</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/themes.css" rel="stylesheet">
+</head>
+<body>
+  <div class="eg-app">
+    <aside id="eg-sidebar" class="eg-sidebar"></aside>
+    <div class="eg-main">
+      <header id="eg-topbar" class="eg-topbar"></header>
+
+      <main class="eg-content">
+        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+          <div>
+            <span class="eg-eyebrow" style="font-family:var(--font-mono);font-size:.7rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.08em;">Infraestrutura</span>
+            <h4 class="mb-0">Gestão de Postos de Transformação</h4>
+          </div>
+          <button class="btn btn-eg-primary" id="eg-novo-pt-btn"><i class="bi bi-plus-lg"></i> Novo PT</button>
+        </div>
+
+        <div class="eg-panel">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <div class="input-group" style="max-width:320px;">
+              <span class="input-group-text bg-transparent border-secondary-subtle"><i class="bi bi-search"></i></span>
+              <input type="text" class="form-control" id="eg-pt-search" placeholder="Pesquisar por código, nome ou local...">
+            </div>
+            <span class="text-secondary small" id="eg-pt-count"></span>
+          </div>
+          <div class="eg-table-wrap">
+            <table class="eg-table" id="eg-tabela-pt">
+              <thead>
+                <tr>
+                  <th>Código</th><th>Nome</th><th>Localização</th><th>Capacidade</th>
+                  <th>Estado</th><th>Instalação</th><th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: criar/editar PT -->
+  <div class="modal fade" id="eg-pt-modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content eg-modal-content">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title" id="eg-pt-modal-title">Novo Posto de Transformação</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="eg-pt-form">
+          <div class="modal-body">
+            <input type="hidden" name="id">
+            <div class="mb-3">
+              <label class="form-label">Nome do PT</label>
+              <input type="text" class="form-control" name="nome" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Localização</label>
+                <input type="text" class="form-control" name="localizacao" required>
+                <div class="invalid-feedback"></div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Capacidade (kVA)</label>
+                <input type="number" step="0.1" min="0" class="form-control" name="capacidade" required>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Estado</label>
+                <select class="form-select" name="estado">
+                  <option value="ativo">Ativo</option>
+                  <option value="manutencao">Em manutenção</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Data de instalação</label>
+                <input type="date" class="form-control" name="dataInstalacao" required>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Observações</label>
+              <textarea class="form-control" name="observacoes" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary-subtle">
+            <button type="button" class="btn btn-outline-light-soft" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-eg-primary"><i class="bi bi-check-lg"></i> Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: detalhes do PT -->
+  <div class="modal fade" id="eg-pt-detalhes-modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content eg-modal-content">
+        <div class="modal-header border-secondary-subtle">
+          <h5 class="modal-title">Detalhes do PT</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="eg-pt-detalhes-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="pages/pt.js"></script>
+</body>
+</html>
